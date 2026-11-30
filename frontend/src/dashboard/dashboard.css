@@ -1,0 +1,550 @@
+/* Dashboard shell: one library rail and one stage. Colours come from the paper and ink tokens in theme.css. */
+
+.dash {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 44px;
+  align-items: start;
+}
+
+.dash-library {
+  position: sticky;
+  top: 12px;
+  max-height: calc(100vh - 24px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+  padding: 28px;
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  box-shadow: var(--shadow-1);
+}
+
+.dash-find input {
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 15px;
+}
+
+.dash-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dash-group h3 {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.dash-group-head button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 2px 0;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  cursor: pointer;
+}
+
+.dash-toggle-state {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.dash-subgroup {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 5px;
+}
+
+.dash-subhead {
+  margin: 5px 0 1px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--ink-3);
+}
+
+.dash-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 12px;
+}
+
+.dash-item.active {
+  background: rgba(23, 21, 19, 0.06);
+  box-shadow: -4px 0 14px rgba(23, 21, 19, 0.12);
+}
+
+.dash-open {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  background: transparent;
+  border: 0;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 15px;
+  text-align: left;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.dash-open:hover {
+  color: var(--ink);
+  background: rgba(23, 21, 19, 0.05);
+}
+
+.dash-open[aria-current='page'] {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.dash-pin {
+  flex: none;
+  padding: 4px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+  cursor: pointer;
+}
+
+.dash-pin[aria-pressed='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper-raised);
+}
+
+.dash-pin:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.dash-stage {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.dash-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 26px;
+}
+
+.dash-toolbar .muted {
+  margin-left: auto;
+}
+
+.dash-layout {
+  display: inline-flex;
+  padding: 4px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--paper-raised);
+}
+
+.dash-layout button,
+.dash-pin-current,
+.dash-panel-actions button {
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink-3);
+  cursor: pointer;
+}
+
+.dash-layout button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper-raised);
+}
+
+.dash-pin-current {
+  border: 1px solid var(--rule);
+  background: var(--paper-raised);
+  color: var(--ink);
+}
+
+.dash-pin-current[aria-pressed='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper-raised);
+}
+
+.dash-pin-current:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.dash-hint {
+  margin: 0;
+}
+
+.dash-focus {
+  min-width: 0;
+}
+
+.dash-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.dash-panel {
+  min-width: 0;
+  overflow-x: auto;
+  padding: 18px;
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  box-shadow: var(--shadow-1);
+}
+
+.dash-panel-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.dash-panel-bar h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.dash-panel-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.dash-panel-actions button {
+  border: 1px solid var(--rule);
+  background: var(--paper-raised);
+  color: var(--ink);
+}
+
+/* The groups wrapper only exists so narrow screens can fold the list; wide screens lay out its
+   children as direct children of the library, as before. */
+.dash-library-groups {
+  display: contents;
+}
+
+.dash-library-toggle {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .dash {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Folded by default: the search field and one toggle on a single row. Typing a search or
+     pressing the toggle unfolds the full list below. */
+  .dash-library {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .dash-library-toggle {
+    display: inline-flex;
+    white-space: nowrap;
+    font-size: 15px;
+  }
+
+  .dash-library-groups {
+    display: none;
+  }
+
+  .dash-library-open .dash-library-groups {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+    align-items: start;
+    gap: 18px;
+    max-height: 60vh;
+    overflow-y: auto;
+  }
+
+  .dash-library-open .dash-library-groups > .dash-group:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .dash-toolbar .muted {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .dash-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Modern clean dashboard stage & drawer */
+.dash-clean-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  width: 100%;
+}
+
+.dash-toolbar-clean {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: var(--shadow-1);
+}
+
+.dash-toolbar-left,
+.dash-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dash-library-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: var(--surface-secondary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.dash-library-btn:hover,
+.dash-library-btn.active {
+  background: var(--border);
+  border-color: var(--rule-strong);
+}
+
+.badge-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 6px;
+  background: var(--ink);
+  color: var(--background);
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.dash-layout-toggle {
+  display: inline-flex;
+  background: var(--surface-secondary);
+  padding: 2px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
+.dash-layout-toggle button {
+  padding: 5px 12px;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.dash-layout-toggle button.active {
+  background: var(--surface);
+  color: var(--text-primary);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(28, 25, 23, 0.05);
+}
+
+.dash-pin-action {
+  padding: 6px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.dash-pin-action:hover {
+  background: var(--surface-secondary);
+  border-color: var(--rule-strong);
+}
+
+.dash-pin-action[aria-pressed="true"] {
+  background: var(--surface-secondary);
+  color: var(--ink);
+  border-color: var(--rule-strong);
+  font-weight: 600;
+}
+
+.dash-stage-full {
+  width: 100%;
+}
+
+.grid-empty-hint {
+  padding: 32px;
+  background: var(--t-fffdf9);
+  border: 1px dashed var(--t-d8c7ad);
+  border-radius: 14px;
+  text-align: center;
+  color: var(--t-756654);
+}
+
+/* Modal Drawer for Browsing Views */
+.view-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(36, 30, 23, 0.55);
+  z-index: 999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 26px;
+}
+
+.view-drawer-modal {
+  background: var(--t-fffdf9);
+  width: min(840px, 100%);
+  max-height: 85vh;
+  border-radius: 19px;
+  box-shadow: 0 20px 40px rgba(48, 36, 20, 0.16);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--t-e7ddca);
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 32px;
+  border-bottom: 1px solid var(--t-eee4d1);
+}
+
+.drawer-header h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--t-241e17);
+}
+
+.drawer-close {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: var(--t-756654);
+  padding: 5px;
+  border-radius: 7px;
+}
+
+.drawer-close:hover {
+  background: var(--t-f5eedf);
+  color: var(--t-241e17);
+}
+
+.drawer-search {
+  padding: 16px 32px;
+  background: var(--t-f8f4ea);
+  border-bottom: 1px solid var(--t-eee4d1);
+}
+
+.drawer-search input {
+  width: 100%;
+  padding: 14px 18px;
+  border: 1px solid var(--t-decbb4);
+  border-radius: 10px;
+  font-size: 15px;
+  outline: none;
+  background: var(--t-fffdf9);
+  color: var(--t-241e17);
+}
+
+.drawer-search input:focus {
+  border-color: var(--t-8c683b);
+  box-shadow: 0 0 0 3px rgba(140, 104, 59, 0.15);
+}
+
+.drawer-groups-scroll {
+  padding: 26px 32px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.drawer-group h4 {
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--t-8c7b68);
+}
+
+.drawer-items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.stage-subgroup {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.stage-tag {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--t-8c683b);
+}

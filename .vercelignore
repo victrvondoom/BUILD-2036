@@ -1,0 +1,12 @@
+.git
+.claude
+output
+projects
+blockchain
+frontend/dist
+gateway/.integrity-data
+node_modules
+*.log
+.env
+.env.*
+.agent

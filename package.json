@@ -1,0 +1,31 @@
+{
+  "name": "build-2036-climate-chain",
+  "version": "1.0.0",
+  "description": "Climate Chain for BUILD 2036 Hackathon (Frontier 02: Climate & Clean Energy + Frontier 01: Applied AI & Agentic Intelligence) — Unified Climate Intelligence, Autonomous Mission Runtime, Evidence Ledger, and Trust Firewall",
+  "private": true,
+  "scripts": {
+    "start": "powershell.exe -ExecutionPolicy Bypass -File .\\start.ps1",
+    "test": "npm run test:blockchain && npm run test:gateway && npm run test:frontend",
+    "test:blockchain": "npm test --prefix blockchain",
+    "test:gateway": "npm test --prefix gateway",
+    "test:frontend": "npm test --prefix frontend",
+    "build": "npm run build --prefix frontend",
+    "lint": "npm run lint --prefix frontend"
+  },
+  "keywords": [
+    "build-2036",
+    "frontier-01",
+    "frontier-02",
+    "climate-and-clean-energy",
+    "applied-ai",
+    "autonomous-agents",
+    "cleantech",
+    "grids",
+    "decarbonization",
+    "blockchain",
+    "evidence",
+    "trust-firewall"
+  ],
+  "author": "Rupesh Kumar V S — BUILD 2036 Team",
+  "license": "MIT"
+}

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Climate Chain (BUILD 2036 Hackathon — Frontier 02: Climate & Clean Energy + Frontier 01: Applied AI & Agentic Intelligence): guided climate & energy workflows, autonomous mission runtime, Trust Firewall, and 18 modules." />
+    <meta name="theme-color" content="#f7f6f2" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Climate Chain — BUILD 2036 (Frontier 02 × Frontier 01)</title>
+  </head>
+  <body>
+    <script>
+      // Apply the persisted or preferred color scheme before first paint.
+      (function () {
+        try {
+          var stored = localStorage.getItem('climate-chain-theme');
+          var theme = stored === 'light' || stored === 'dark'
+            ? stored
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.dataset.theme = theme;
+        } catch (error) { /* storage unavailable: default light */ }
+      })();
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

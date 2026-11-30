@@ -1,0 +1,170 @@
+.m-hourmatch {
+  display: grid;
+  gap: 20px;
+}
+
+.m-hourmatch-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.m-hourmatch-title {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.m-hourmatch-tagline {
+  margin: 5px 0 0;
+  color: var(--ink-3);
+}
+
+.m-hourmatch-mode {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  white-space: nowrap;
+}
+
+.m-hourmatch-mode-demo {
+  color: var(--paper);
+  background: var(--ink);
+}
+
+.m-hourmatch-mode-research {
+  color: var(--ink);
+  background: var(--paper-raised);
+}
+
+.m-hourmatch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 20px;
+}
+
+.m-hourmatch-wide {
+  grid-column: 1 / -1;
+}
+
+.m-hourmatch-card-title {
+  margin: 0 0 5px;
+  font-size: 1.05rem;
+}
+
+.m-hourmatch-card-sub {
+  margin: 0 0 16px;
+  font-size: 0.85rem;
+  color: var(--ink-3);
+}
+
+.m-hourmatch-table-wrap {
+  overflow-x: auto;
+}
+
+.m-hourmatch-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.m-hourmatch-table th,
+.m-hourmatch-table td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+
+.m-hourmatch-table td.m-hourmatch-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.m-hourmatch-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.m-hourmatch-input {
+  width: 100%;
+  min-height: 84px;
+  padding: 14px;
+  font: inherit;
+  border-radius: 10px;
+  border: 1px solid var(--rule);
+  box-sizing: border-box;
+}
+
+.m-hourmatch-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.m-hourmatch-chip {
+  font: inherit;
+  font-size: 0.8rem;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.m-hourmatch-button {
+  font: inherit;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--paper-raised);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.m-hourmatch-verdict {
+  display: inline-block;
+  font-weight: 800;
+  padding: 5px 14px;
+  border-radius: 7px;
+}
+
+.m-hourmatch-verdict-supported {
+  background: var(--paper-raised);
+  color: var(--ink);
+}
+
+.m-hourmatch-verdict-not {
+  background: var(--paper-raised);
+  color: var(--ink);
+}
+
+.m-hourmatch-list {
+  margin: 10px 0 0;
+  padding-left: 24px;
+  font-size: 0.9rem;
+}
+
+.m-hourmatch-error {
+  color: var(--ink);
+}
+
+.m-hourmatch-note {
+  font-size: 0.85rem;
+  color: var(--ink-3);
+}
+
+.m-hourmatch-code {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.8rem;
+  word-break: break-all;
+}

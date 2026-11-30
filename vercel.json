@@ -1,0 +1,16 @@
+{
+  "installCommand": "npm --prefix gateway ci",
+  "buildCommand": "npm --prefix frontend ci && npm --prefix frontend run build",
+  "outputDirectory": "frontend/dist",
+  "functions": {
+    "api/index.mjs": {
+      "maxDuration": 60,
+      "memory": 1769,
+      "includeFiles": "{registry/**,data/**,docs/**,gateway/chain-artifacts.json,gateway/fixtures/**,gateway/node_modules/@nomicfoundation/edr-linux-x64-gnu/**}"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "/api/index" },
+    { "source": "/((?!assets/|cesium/|favicon).*)", "destination": "/index.html" }
+  ]
+}

@@ -1,0 +1,166 @@
+.m-clearsky-page {
+  display: grid;
+  gap: 20px;
+  padding: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+  color: inherit;
+}
+
+.m-clearsky-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.m-clearsky-head h2 {
+  margin: 0 0 5px;
+}
+
+.m-clearsky-head p {
+  margin: 0;
+}
+
+.m-clearsky-kicker {
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.m-clearsky-mode {
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.m-clearsky-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+}
+
+.m-clearsky-card {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.m-clearsky-card h3 {
+  margin: 0;
+}
+
+.m-clearsky-stats {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+}
+
+.m-clearsky-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.m-clearsky-table th,
+.m-clearsky-table td {
+  text-align: left;
+  padding: 8px 5px;
+  border-bottom: 1px solid var(--rule);
+  overflow-wrap: anywhere;
+}
+
+.m-clearsky-band {
+  display: inline-block;
+  min-width: 4.5em;
+  text-align: center;
+  border-radius: 7px;
+  padding: 2px 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.m-clearsky-red {
+  background: var(--paper-raised);
+}
+
+.m-clearsky-yellow {
+  background: var(--paper-raised);
+}
+
+.m-clearsky-green {
+  background: var(--paper-raised);
+}
+
+.m-clearsky-reasons,
+.m-clearsky-routes {
+  margin: 0;
+  padding-left: 24px;
+  font-size: 0.88rem;
+  display: grid;
+  gap: 8px;
+}
+
+.m-clearsky-routes {
+  list-style: none;
+  padding-left: 0;
+}
+
+.m-clearsky-routes li {
+  display: grid;
+  gap: 5px;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 8px;
+}
+
+.m-clearsky-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.m-clearsky-chip,
+.m-clearsky-action {
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  padding: 8px 14px;
+  font: inherit;
+  cursor: pointer;
+  justify-self: start;
+}
+
+.m-clearsky-chip-on {
+  border-color: currentColor;
+  font-weight: 600;
+}
+
+.m-clearsky-message {
+  margin: 0;
+  padding: 14px;
+  border-radius: 10px;
+  background: rgba(23,21,19,0.06);
+  font-size: 0.92rem;
+}
+
+.m-clearsky-sub {
+  margin: 0;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.m-clearsky-error {
+  color: var(--ink);
+}
+
+@media (prefers-color-scheme: dark) {
+  .m-clearsky-error {
+    color: var(--ink);
+  }
+}
